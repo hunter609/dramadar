@@ -1,0 +1,13 @@
+{
+  "name": "dramadar",
+  "version": "1.0.0",
+  "description": "Dramadar – retrouve le drama complet à partir d'un extrait (lien, capture, vidéo).",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

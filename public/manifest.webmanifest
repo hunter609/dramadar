@@ -1,0 +1,19 @@
+{
+  "name": "Dramadar – trouve le drama complet",
+  "short_name": "Dramadar",
+  "description": "Un extrait suffit : colle un lien TikTok, Facebook, YouTube ou une capture, Dramadar trouve le titre exact et l'épisode complet.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E0B16",
+  "theme_color": "#0E0B16",
+  "icons": [
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}

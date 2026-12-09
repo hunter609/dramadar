@@ -1,0 +1,10 @@
+# Dramadar – Netlify configuration (free tier is enough).
+# No build step: the site is static HTML/CSS/JS in /public, the API is two small functions (/api/resolve, /api/find).
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Security headers live in public/_headers (also used by the local dev server).

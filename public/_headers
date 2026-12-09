@@ -1,0 +1,8 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://api.mymemory.translated.net https://translate.googleapis.com https://api.dailymotion.com https://www.dailymotion.com https://www.tiktok.com https://www.youtube.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com blob: data:; img-src 'self' https: data: blob:; media-src 'self' blob:; frame-src https://geo.dailymotion.com https://www.dailymotion.com; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/sw.js
+  Cache-Control: no-cache

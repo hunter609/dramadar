@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dramadar – Un extrait suffit, on trouve le drama entier</title>
+  <meta name="description" content="Colle un lien TikTok, Facebook, YouTube, une capture d'écran ou une vidéo : Dramadar trouve le titre exact du drama et le lien pour le regarder en entier. Gratuit, sans compte, open source.">
+  <meta name="theme-color" content="#0B0910">
+  <meta property="og:title" content="Dramadar">
+  <meta property="og:description" content="Un extrait suffit. On trouve le drama entier.">
+  <meta property="og:image" content="/logo.svg">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://api.dailymotion.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/onest@5.1.0/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.1.0/400-italic.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.1.0/400.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="Dramadar">
+      <img src="/logo.svg" alt="" width="36" height="36">
+      <span class="brand-name">Drama<i>dar</i></span>
+    </a>
+    <nav class="top-actions">
+      <span class="pill-free" data-i18n="free">Gratuit · Sans compte</span>
+      <button class="ghost small" id="langToggle" type="button" aria-label="Change language">EN</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Radar à dramas</span></p>
+      <h1><span data-i18n="slogan1">Un extrait suffit.</span> <em data-i18n="slogan2">On trouve le drama entier.</em></h1>
+      <p class="lead" data-i18n="lead">Colle un lien TikTok, Facebook, Instagram ou YouTube — ou glisse une capture d'écran. Dramadar retrouve le titre exact et l'épisode complet.</p>
+    </section>
+
+    <form id="finder" class="finder" autocomplete="off" novalidate>
+      <label class="sr-only" for="query" data-i18n="inputLabel">Lien ou titre</label>
+      <div class="field">
+        <span class="platform" id="platformBadge" aria-live="polite" data-platform="none">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span id="platformName"></span>
+        </span>
+        <input id="query" name="query" type="text" inputmode="url" maxlength="2048" enterkeyhint="search"
+               placeholder="Colle un lien ou tape un titre…" data-i18n-placeholder="placeholder">
+        <kbd class="kbd" aria-hidden="true">/</kbd>
+        <button class="ghost small" id="pasteBtn" type="button" data-i18n="paste">Coller</button>
+        <button class="primary" id="searchBtn" type="submit">
+          <span data-i18n="search">Scanner</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="or"><span data-i18n="or">ou</span></div>
+
+      <button class="drop" id="drop" type="button" aria-describedby="dropHint">
+        <input id="file" type="file" accept="image/*,video/*" hidden>
+        <span class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
+        </span>
+        <span class="drop-text">
+          <strong data-i18n="dropTitle">Dépose une capture ou une vidéo</strong>
+          <span id="dropHint" data-i18n="dropHint">Glisse, colle (Ctrl+V) ou touche ici · lu dans ton navigateur, rien n'est envoyé</span>
+        </span>
+      </button>
+
+      <div class="examples" id="examples">
+        <span data-i18n="tryIt">Essayer :</span>
+      </div>
+    </form>
+
+    <section id="status" class="status" hidden aria-live="polite">
+      <div class="radar" aria-hidden="true">
+        <div class="radar-sweep"></div>
+        <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+        <img id="preview" class="preview" alt="" hidden>
+      </div>
+      <div class="status-text">
+        <p class="kicker" data-i18n="scanning">Scan en cours</p>
+        <ol class="steps" id="steps"></ol>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+    </section>
+
+    <section id="error" class="error" role="alert" hidden></section>
+
+    <section id="result" class="result" hidden>
+      <article class="spotlight" id="spotlight">
+        <div class="spotlight-bg" id="spotlightBg" aria-hidden="true"></div>
+        <div class="spotlight-body">
+          <div class="found-meta" id="sourceMeta"></div>
+          <p class="kicker"><span class="dot ok"></span><span id="titleKicker" data-i18n="exactTitle">Titre détecté</span></p>
+          <form id="refine" class="refine">
+            <input id="exactTitle" type="text" maxlength="200" aria-label="Titre détecté" spellcheck="false">
+            <button class="icon-btn" type="button" id="copyTitle" aria-label="Copier le titre" title="Copier le titre">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            </button>
+            <button class="ghost small" type="submit" data-i18n="refine">Relancer</button>
+          </form>
+          <p class="hint" data-i18n="editHint">Pas le bon titre ? Modifie-le ou choisis une autre piste :</p>
+          <div class="chips" id="candidates"></div>
+          <div class="best-cta" id="bestCta"></div>
+          <div class="alt-langs" id="altLangs" aria-live="polite"></div>
+        </div>
+      </article>
+
+      <div class="results-head">
+        <h2 data-i18n="versions">Versions complètes</h2>
+        <div class="tabs" id="langTabs" role="group" aria-label="Langue"></div>
+      </div>
+      <ul class="cards" id="cards"></ul>
+      <p class="empty" id="emptyLang" hidden data-i18n="emptyLang">Aucune version dans cette langue pour l'instant.</p>
+
+      <div class="elsewhere">
+        <h2 data-i18n="elsewhere">Chercher aussi sur</h2>
+        <div class="chips" id="elsewhere"></div>
+        <p class="hint" data-i18n="officialHint">Astuce : beaucoup de mini-dramas viennent d'applis officielles (ReelShort, DramaBox, ShortMax…). Les regarder là-bas soutient les créateurs.</p>
+      </div>
+    </section>
+
+    <section id="historyBox" class="history" hidden>
+      <div class="history-head">
+        <h2 data-i18n="history">Tes dernières trouvailles</h2>
+        <button class="link-btn" id="clearHistory" type="button" data-i18n="clear">Effacer</button>
+      </div>
+      <div class="chips" id="history"></div>
+    </section>
+
+    <section class="how">
+      <h2 data-i18n="howTitle">Comment ça marche ?</h2>
+      <ol>
+        <li><strong data-i18n="how1t">Lis l'extrait</strong><span data-i18n="how1">Légende du reel, hashtags, texte incrusté (OCR) dans la capture ou la vidéo.</span></li>
+        <li><strong data-i18n="how2t">Devine le titre</strong><span data-i18n="how2">Les indices sont nettoyés et classés pour isoler le vrai nom du drama.</span></li>
+        <li><strong data-i18n="how3t">Trouve la version complète</strong><span data-i18n="how3">Recherche sur Dailymotion et classement par correspondance, durée et langue.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div><img src="/logo.svg" alt="" width="72" height="72"><p data-i18n="dropAnywhere">Lâche ta capture, on scanne.</p></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <dialog id="player" class="player">
+    <div class="player-head">
+      <strong id="playerTitle"></strong>
+      <div class="player-actions">
+        <a class="ghost small" id="playerOpen" target="_blank" rel="noopener noreferrer" data-i18n="openDm">Ouvrir sur Dailymotion ↗</a>
+        <button class="ghost small" id="closePlayer" type="button" data-i18n="close">Fermer</button>
+      </div>
+    </div>
+    <div class="player-frame" id="playerFrame"></div>
+  </dialog>
+
+  <aside class="dedication" aria-label="Dédicace">
+    <span class="heart" aria-hidden="true">♥</span>
+    <p data-i18n="dedication">Dramadar est dédié à ma grand-mère, qui me demande toujours de lui trouver des dramas, juste pour le plaisir.</p>
+    <p class="sign" data-i18n="dedicationSign">Pour toi, Mamie. Bon visionnage !</p>
+  </aside>
+
+  <footer class="foot">
+    <p><strong>Dramadar</strong> · <span data-i18n="footer">Gratuit, sans compte, open source (MIT).</span>
+      <a href="https://github.com/hunter609/dramadar" id="repoLink" rel="noopener" data-i18n="source">Code source</a></p>
+    <p class="hint" data-i18n="disclaimer">Dramadar n'héberge aucune vidéo : il pointe vers des pages publiques de plateformes tierces. Les droits appartiennent à leurs auteurs.</p>
+  </footer>
+</body>
+</html>
