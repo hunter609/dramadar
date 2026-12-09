@@ -2,6 +2,8 @@
 
 > **Un extrait suffit. On trouve le drama entier.**
 
+### 🌐 Essayer maintenant : **[dramadar.netlify.app](https://dramadar.netlify.app/)**
+
 Dramadar retrouve le **titre exact** d'un drama (mini-drama, C-drama, K-drama, film…) à partir de :
 
 - un **lien** TikTok, Facebook (reel / fb.watch), Instagram, YouTube (Shorts), X, Dailymotion…
@@ -57,6 +59,8 @@ Pourquoi ça tient la charge sans payer :
 
 ## Déployer sur Netlify (gratuit)
 
+La version officielle tourne sur **https://dramadar.netlify.app/**, redéployée automatiquement à chaque push sur `main`. Pour héberger ta propre copie :
+
 1. Pousse ce dossier sur GitHub (ou GitLab).
 2. Sur [app.netlify.com](https://app.netlify.com) : **Add new site → Import an existing project** → choisis le dépôt.
 3. Laisse les réglages détectés depuis `netlify.toml` (*publish* : `public`, *functions* : `netlify/functions`, pas de commande de build) → **Deploy**.
@@ -68,7 +72,7 @@ npm i -g netlify-cli
 netlify deploy --prod
 ```
 
-Pense à remplacer le lien `https://github.com/` du pied de page (`public/index.html`, `#repoLink`) par l'adresse de ton dépôt.
+Si tu héberges ta propre copie, remplace l'adresse du site dans `public/index.html` (balises `canonical` et `og:*`) et le lien du dépôt (`#repoLink`).
 
 ## Développement local
 
