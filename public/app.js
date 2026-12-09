@@ -11,6 +11,18 @@ const PLATFORM_LABEL = { tiktok: 'TikTok', youtube: 'YouTube', facebook: 'Facebo
 
 const state = { data: null, lang: 'all' };
 
+/* Preferred *watching* language, independent from the interface language
+   (e.g. French interface, but Hindi dubs). Empty = follow the interface. */
+const WATCH_KEY = 'dramadar:watch-lang';
+const WATCH_LANGS = ['fr', 'en', 'hi', 'es', 'pt'];
+function getWatchLang() {
+  try {
+    const v = localStorage.getItem(WATCH_KEY);
+    if (WATCH_LANGS.includes(v)) return v;
+  } catch { /* private mode */ }
+  return getLang();
+}
+
 /** Tiny DOM builder. Text is always set via textContent: no HTML injection from API data. */
 function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
@@ -265,7 +277,7 @@ function languageName(code) {
 
 /** Best version in the UI language, when the overall best match is in another language. */
 function preferredVersion(best) {
-  const lang = getLang();
+  const lang = getWatchLang();
   if (best.lang === lang) return [];
   const mine = state.data.results.find((r) => r.lang === lang && !r.weak);
   return mine
@@ -300,7 +312,7 @@ function renderAltLangs() {
 async function loadAlternates(data, isCurrent) {
   if (!bestResult()) return;
   try {
-    await addAlternates(data, { preferred: getLang() });
+    await addAlternates(data, { preferred: getWatchLang() });
   } catch { /* keep first results */ }
   data.alternatesDone = true;
   if (!isCurrent() || state.data !== data) return;
@@ -555,6 +567,22 @@ function wire() {
     renderHistory();
   });
 
+  $('#watchLang').addEventListener('change', (e) => {
+    try {
+      if (e.target.value) localStorage.setItem(WATCH_KEY, e.target.value);
+      else localStorage.removeItem(WATCH_KEY);
+    } catch { /* private mode */ }
+    // Search the newly preferred language too if the current results don't cover it.
+    const data = state.data;
+    if (data?.results?.length && !data.results.some((r) => r.lang === getWatchLang() && !r.weak)) {
+      data.alternatesDone = false;
+      renderAltLangs();
+      loadAlternates(data, () => state.data === data);
+    } else if (data?.candidates?.length) {
+      renderSpotlight();
+    }
+  });
+
   $('#langToggle').addEventListener('click', () => {
     setLang(getLang() === 'fr' ? 'en' : 'fr');
     refreshLang();
@@ -566,6 +594,7 @@ function refreshLang() {
   $('#langToggle').textContent = getLang() === 'fr' ? 'EN' : 'FR';
   $('#copyTitle').setAttribute('aria-label', t('copyTitle'));
   $('#copyTitle').title = t('copyTitle');
+  renderWatchLang();
   renderExamples();
   updateBadge();
   if (state.data?.candidates?.length) {
@@ -573,6 +602,17 @@ function refreshLang() {
     renderTabs();
     renderCards();
   }
+}
+
+function renderWatchLang() {
+  let saved = '';
+  try { saved = localStorage.getItem(WATCH_KEY) ?? ''; } catch { /* private mode */ }
+  $('#watchLang').replaceChildren(
+    h('option', { value: '' }, t('watchAuto')),
+    ...WATCH_LANGS.map((l) => h('option', { value: l }, t(`langs.${l}`))),
+  );
+  $('#watchLang').value = WATCH_LANGS.includes(saved) ? saved : '';
+  $('#watchLang').closest('label').title = t('watchPref');
 }
 
 /** Handles ?url=, ?q= (shareable links) and the PWA share target (?text=&title=&url=). */
