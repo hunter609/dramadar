@@ -30,11 +30,15 @@ Les fusions se font en `--no-ff` (ou via Pull Request), pour garder la trace de 
 git switch develop && git pull
 git switch -c feat/ma-fonctionnalite
 # … code + tests …
-npm run check            # tests unitaires + vérification de syntaxe (comme la CI)
+npm run check            # tests unitaires + vérification de syntaxe, à lancer avant chaque push
 git commit -m "feat: ajoute …"
 git push -u origin feat/ma-fonctionnalite
 # puis ouvre une Pull Request vers develop
 ```
+
+## Déploiement
+
+Netlify déploie automatiquement : chaque push sur `main` met le site en production, et chaque Pull Request reçoit une *Deploy Preview* (une URL de test) pour vérifier les changements avant de fusionner.
 
 ## Messages de commit ([Conventional Commits](https://www.conventionalcommits.org/fr/))
 
