@@ -1,4 +1,5 @@
-import { applyI18n, getLang, initLang, setLang, t } from './i18n.js';
+import { applyI18n, getLang, initLang, setLang, t, UI_LANGS } from './i18n.js';
+import { flag } from './flags.js';
 import { detectPlatform } from './core/platform.mjs';
 import { addAlternates, findFromQuery, findFromText, findFromUrl } from './core/pipeline.mjs';
 
@@ -583,15 +584,58 @@ function wire() {
     }
   });
 
-  $('#langToggle').addEventListener('click', () => {
-    setLang(getLang() === 'fr' ? 'en' : 'fr');
-    refreshLang();
+  wireLangMenu();
+}
+
+/* ---------- language menu (flags) ---------- */
+
+function setMenuOpen(open) {
+  $('#langList').hidden = !open;
+  $('#langToggle').setAttribute('aria-expanded', String(open));
+  if (open) ($('#langList [aria-current="true"]') ?? $('#langList button'))?.focus();
+}
+
+function renderLangMenu() {
+  const current = UI_LANGS.find((l) => l.code === getLang()) ?? UI_LANGS[0];
+  $('#langCurrent').replaceChildren(flag(current.flag), h('span', { class: 'code' }, current.code.toUpperCase()));
+  $('#langToggle').setAttribute('aria-label', `${current.name} – Language / Langue`);
+  $('#langList').replaceChildren(...UI_LANGS.map((l) => h('li', {},
+    h('button', {
+      type: 'button', lang: l.code, 'aria-current': String(l.code === current.code),
+      onclick: () => {
+        setLang(l.code);
+        refreshLang();
+        setMenuOpen(false);
+        $('#langToggle').focus();
+      },
+    }, flag(l.flag), h('span', { class: 'native' }, l.name), h('span', { class: 'code' }, l.code.toUpperCase()),
+    h('span', { class: 'check', 'aria-hidden': 'true' }, l.code === current.code ? '✓' : '')),
+  )));
+}
+
+function wireLangMenu() {
+  $('#langToggle').addEventListener('click', () => setMenuOpen($('#langList').hidden));
+  // Close on outside click / Escape; arrow keys move between languages.
+  document.addEventListener('click', (e) => {
+    if (!$('#langMenu').contains(e.target)) setMenuOpen(false);
+  });
+  $('#langMenu').addEventListener('keydown', (e) => {
+    const items = [...$('#langList').querySelectorAll('button')];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') {
+      setMenuOpen(false);
+      $('#langToggle').focus();
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if ($('#langList').hidden) return setMenuOpen(true);
+      items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
+    }
   });
 }
 
 function refreshLang() {
   applyI18n();
-  $('#langToggle').textContent = getLang() === 'fr' ? 'EN' : 'FR';
+  renderLangMenu();
   $('#copyTitle').setAttribute('aria-label', t('copyTitle'));
   $('#copyTitle').title = t('copyTitle');
   renderWatchLang();
