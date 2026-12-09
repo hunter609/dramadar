@@ -34,7 +34,7 @@ Dramadar retrouve le **titre exact** d'un drama (mini-drama, C-drama, K-drama, f
 | 📲 **PWA + Share Target** | Installable sur Android : *Partager → Dramadar* directement depuis TikTok/Facebook. |
 | 🔁 **Liens partageables** | `/?q=titre` ou `/?url=lien` relance la recherche. |
 | 🕘 **Historique local** | Dernières trouvailles en `localStorage`, aucun compte. |
-| 🇫🇷/🇬🇧 | Interface FR / EN (facile d'ajouter une langue dans `public/i18n.js`). |
+| 🌐 | Interface en **français, anglais, espagnol et hindi**, avec un sélecteur à drapeaux (langue du navigateur détectée automatiquement ; facile d'en ajouter une dans `public/i18n.js` et `public/flags.js`). |
 
 ## Architecture pensée pour des milliers d'utilisateurs simultanés
 
