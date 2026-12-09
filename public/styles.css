@@ -216,6 +216,13 @@ button { cursor: pointer; border: 0; background: none; }
 .progress div { height: 100%; width: 0; background: var(--grad); transition: width .4s var(--ease); }
 
 .error { margin-top: 18px; background: rgba(255, 61, 110, .1); border: 1px solid rgba(255, 61, 110, .35); padding: 12px 16px; border-radius: 14px; animation: rise .3s var(--ease) both; }
+.image-search { display: flex; gap: 16px; align-items: flex-start; margin-top: 12px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--panel); animation: rise .3s var(--ease) both; }
+.image-search img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; flex: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+.image-search h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 1.35rem; }
+.image-search p { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+.image-search-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.image-search-mobile { display: none; }
+@media (pointer: coarse) { .image-search-mobile { display: block; } }
 .error.info { background: rgba(255, 176, 59, .08); border-color: rgba(255, 176, 59, .3); }
 
 /* ---------- result spotlight ---------- */
