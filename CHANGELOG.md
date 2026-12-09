@@ -4,6 +4,14 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 
 ## [Non publié]
 
+## [1.0.1] - 2026-12-09
+
+### Ajouté
+- Lien du site en ligne : https://dramadar.netlify.app/ (README, balises `canonical` et Open Graph pour de beaux aperçus quand on partage le lien).
+
+### Modifié
+- Documentation : le déploiement continu est assuré par Netlify (à chaque push), et les vérifications se lancent en local avec `npm run check`.
+
 ## [1.0.0] - 2026-12-09
 
 ### Ajouté
@@ -15,7 +23,7 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 - PWA installable avec cible de partage Android, historique local et interface FR/EN.
 - Choix de la langue de visionnage préférée, indépendant de la langue de l'interface.
 - Architecture qui tient la charge : recherche côté navigateur, cache CDN durable, rate-limit à l'edge.
-- Intégration continue GitHub Actions, guide de contribution et templates d'issues et de PR.
+- `npm run check` (tests unitaires + vérification de syntaxe), guide de contribution et templates d'issues et de PR.
 - `CODEOWNERS` : toute modification passe par la relecture du propriétaire.
 
 ### Sécurité
