@@ -1,6 +1,6 @@
 // Minimal service worker: makes Dramadar installable (PWA + share target) and
 // serves the app shell offline. API calls are never cached here.
-const CACHE = 'dramadar-v5';
+const CACHE = 'dramadar-v6';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/i18n.js', '/flags.js', '/ocr.js', '/logo.svg', '/manifest.webmanifest',
   '/core/pipeline.mjs', '/core/extract.mjs', '/core/search.mjs', '/core/lang.mjs', '/core/text.mjs', '/core/platform.mjs', '/core/alternates.mjs'];
 

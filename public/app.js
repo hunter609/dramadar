@@ -73,12 +73,12 @@ function showError(code) {
   showMessage(t(key) === key ? t('errors.default') : t(key));
 }
 let toastTimer;
-function toast(text) {
+function toast(text, ms = 1800) {
   const el = $('#toast');
   el.textContent = text;
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
 }
 async function copy(text) {
   try {
@@ -498,18 +498,7 @@ function wire() {
   });
   $('#copyTitle').addEventListener('click', () => copy($('#exactTitle').value));
 
-  $('#pasteBtn').addEventListener('click', async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      if (text) {
-        $('#query').value = text.trim();
-        updateBadge();
-        searchInput(text);
-      }
-    } catch {
-      $('#query').focus(); // permission denied: let the user paste manually
-    }
-  });
+  $('#pasteBtn').addEventListener('click', pasteFromClipboard);
 
   const fileInput = $('#file');
   $('#drop').addEventListener('click', () => fileInput.click());
@@ -584,6 +573,42 @@ function wire() {
   });
 
   wireLangMenu();
+}
+
+/* ---------- paste button ---------- */
+
+// On phones, reading the clipboard pops up a system permission dialog (and Android
+// refuses to show it at all while a chat bubble or any overlay is on screen).
+// So on touch devices we only read it when permission was already granted;
+// otherwise we focus the field: the keyboard offers the copied link in one tap.
+async function canReadClipboard() {
+  if (!navigator.clipboard?.readText) return false;
+  if (!matchMedia('(pointer: coarse)').matches) return true;
+  try {
+    return (await navigator.permissions.query({ name: 'clipboard-read' })).state === 'granted';
+  } catch {
+    return false;
+  }
+}
+
+function pasteManually() {
+  const input = $('#query');
+  input.focus();
+  input.select();
+  toast(t('pasteHint'), 4500);
+}
+
+async function pasteFromClipboard() {
+  if (!(await canReadClipboard())) return pasteManually();
+  try {
+    const text = (await navigator.clipboard.readText()).trim();
+    if (!text) return pasteManually();
+    $('#query').value = text;
+    updateBadge();
+    searchInput(text);
+  } catch {
+    pasteManually(); // permission denied or dialog blocked
+  }
 }
 
 /* ---------- language menu (flags) ---------- */
