@@ -4,6 +4,11 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 
 ## [Non publié]
 
+## [1.3.0] - 2026-12-09
+
+### Ajouté
+- Recherche par image quand une capture ne contient pas de texte (par exemple une scène avec seulement les acteurs) : boutons Google Lens et Bing, image copiée automatiquement pour la coller, et explications pour le téléphone.
+
 ## [1.2.0] - 2026-12-09
 
 ### Ajouté
