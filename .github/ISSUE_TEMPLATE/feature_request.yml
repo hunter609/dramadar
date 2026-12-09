@@ -1,0 +1,16 @@
+name: ✨ Idée
+description: Proposer une amélioration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: L'idée
+      description: Qu'est-ce qui rendrait Dramadar plus utile ?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Pourquoi
+      description: Quel problème ça résout ?

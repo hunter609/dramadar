@@ -1,0 +1,21 @@
+# Changelog
+
+Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
+
+## [Non publié]
+
+## [1.0.0] - 2026-12-09
+
+### Ajouté
+- Identification d'un drama depuis un lien (TikTok, Facebook, Instagram, YouTube, X, Dailymotion), une capture d'écran, une vidéo ou un titre.
+- OCR dans le navigateur (Tesseract.js), avec fusion des titres écrits sur deux lignes.
+- Titre exact via les liens promo des applis officielles (FlickReels, ReelShort, DramaBox…).
+- Recherche des versions complètes sur Dailymotion, classées par correspondance, durée et langue.
+- Versions dans d'autres langues grâce à la traduction gratuite du titre, vérifiées par une durée identique.
+- PWA installable avec cible de partage Android, historique local et interface FR/EN.
+- Architecture qui tient la charge : recherche côté navigateur, cache CDN durable, rate-limit à l'edge.
+- Intégration continue GitHub Actions, guide de contribution et templates d'issues et de PR.
+
+### Sécurité
+- Résolveur protégé contre la SSRF, avec résolution DNS épinglée à la connexion (anti DNS rebinding).
+- CSP stricte, et aucune donnée externe insérée en HTML.
