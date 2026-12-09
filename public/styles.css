@@ -61,20 +61,27 @@ button, input { font: inherit; color: inherit; }
 .brand img { border-radius: 11px; box-shadow: 0 6px 24px rgba(255, 61, 110, .35); }
 .brand-name { font-family: var(--display); font-size: 1.75rem; line-height: 1; letter-spacing: -.01em; }
 .brand-name i { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.top-actions { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.top { gap: 12px; }
+.top-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pill-free, .watch-pref, .lang-btn {
+  height: 38px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+  display: inline-flex; align-items: center; transition: border-color .2s, background .2s;
+}
 .top { z-index: 10; } /* above main so the language menu overlays the hero */
-.watch-pref { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px 0 10px; height: 34px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: .86rem; }
+.watch-pref { gap: 2px; padding: 0 6px 0 12px; font-size: .86rem; min-width: 0; }
+.watch-pref:hover { border-color: var(--line-strong); }
 .watch-pref select { background: transparent; border: 0; color: var(--text); font: inherit; padding: 6px 4px; outline: none; cursor: pointer; }
 .watch-pref select option { background: var(--panel-solid); }
 .watch-pref:focus-within { border-color: var(--amber); }
 /* Language switcher: round flags + native names */
 .lang-menu { position: relative; }
-.lang-btn { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); transition: border-color .2s, background .2s; }
+.lang-btn { white-space: nowrap; flex: none; gap: 6px; padding: 0 10px 0 6px; }
+#langCurrent { display: inline-flex; align-items: center; gap: 8px; line-height: 1; }
 .lang-btn:hover, .lang-btn[aria-expanded="true"] { border-color: var(--line-strong); background: rgba(255, 255, 255, .07); }
 .lang-btn .code { font-size: .8rem; font-weight: 700; letter-spacing: .06em; }
 .lang-btn .chev { width: 14px; height: 14px; fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
 .lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
-.flag { display: inline-block; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .22), 0 2px 6px rgba(0, 0, 0, .4); }
+.flag { display: block; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .22), 0 2px 6px rgba(0, 0, 0, .4); }
 .flag svg { display: block; width: 100%; height: 100%; }
 .lang-list {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 25; min-width: 210px; margin: 0; padding: 6px; list-style: none;
@@ -88,7 +95,7 @@ button, input { font: inherit; color: inherit; }
 .lang-list .native { flex: 1; font-weight: 600; }
 .lang-list .code { font-size: .72rem; font-weight: 700; color: var(--muted); letter-spacing: .08em; }
 .lang-list .check { width: 16px; color: var(--amber); font-weight: 800; }
-.pill-free { font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+.pill-free { font-size: .78rem; color: var(--muted); padding: 0 14px; white-space: nowrap; }
 
 /* ---------- hero ---------- */
 .hero { text-align: center; padding: clamp(28px, 7vw, 64px) 0 26px; }
@@ -318,13 +325,16 @@ button { cursor: pointer; border: 0; background: none; }
 .foot { padding: 48px 0 56px; color: var(--muted); font-size: .88rem; text-align: center; }
 
 /* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  .pill-free { display: none; }
+}
 @media (max-width: 640px) {
-  .lang-btn { gap: 4px; padding: 0 6px; }
+  .lang-btn { gap: 2px; padding: 0 6px 0 6px; }
   .lang-btn .code { display: none; }
   .top-actions { gap: 6px; }
-  .watch-pref { padding-left: 8px; max-width: 150px; }
+  .watch-pref { padding-left: 10px; max-width: 150px; }
   .watch-pref select { min-width: 0; max-width: 112px; text-overflow: ellipsis; }
-  .pill-free, .kbd { display: none; }
+  .kbd { display: none; }
   .field { flex-wrap: wrap; padding: 8px; }
   .field input { flex-basis: calc(100% - 120px); }
   .field .primary { width: 100%; justify-content: center; padding: 14px; }
@@ -336,4 +346,10 @@ button { cursor: pointer; border: 0; background: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 400px) {
+  .brand img { width: 32px; height: 32px; }
+  .brand-name { font-size: 1.45rem; }
+  .watch-pref { max-width: 118px; }
+  .watch-pref select { max-width: 82px; }
 }

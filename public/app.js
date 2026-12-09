@@ -396,8 +396,7 @@ function openPlayer(r) {
   $('#playerFrame').replaceChildren(h('iframe', {
     src: `https://geo.dailymotion.com/player.html?video=${id}`,
     title: r.title,
-    allow: 'autoplay; fullscreen; picture-in-picture; web-share',
-    allowfullscreen: true,
+    allow: 'autoplay; fullscreen; picture-in-picture',
     referrerpolicy: 'strict-origin-when-cross-origin',
   }));
   $('#player').showModal();
