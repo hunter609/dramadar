@@ -4,6 +4,11 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 
 ## [Non publié]
 
+## [1.0.1] - 2026-12-09
+
+### Ajouté
+- Lien du site en ligne : https://dramadar.netlify.app/ (README, balises `canonical` et Open Graph pour de beaux aperçus quand on partage le lien).
+
 ### Modifié
 - Documentation : le déploiement continu est assuré par Netlify (à chaque push), et les vérifications se lancent en local avec `npm run check`.
 
