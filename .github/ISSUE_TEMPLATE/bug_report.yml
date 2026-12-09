@@ -1,0 +1,27 @@
+name: 🐛 Bug
+description: Un drama n'est pas trouvé, ou quelque chose ne marche pas
+labels: [bug]
+body:
+  - type: input
+    id: input
+    attributes:
+      label: Lien ou titre utilisé
+      description: Le lien (TikTok, Facebook…) ou le titre que tu as essayé
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ce qui était attendu
+      description: Le bon titre du drama, si tu le connais
+  - type: textarea
+    id: actual
+    attributes:
+      label: Ce qui s'est passé
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navigateur et appareil
+      placeholder: Chrome Android, Safari iPhone…
