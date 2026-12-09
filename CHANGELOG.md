@@ -4,6 +4,15 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 
 ## [Non publié]
 
+## [1.1.0] - 2026-12-09
+
+### Ajouté
+- Sélecteur de langue moderne : drapeaux ronds, noms natifs, navigation au clavier, détection automatique de la langue du navigateur.
+- Interface traduite en **espagnol** et en **hindi** (en plus du français et de l'anglais).
+
+### Corrigé
+- Sur mobile, l'en-tête reste sur une ligne et le menu passe bien au-dessus du contenu.
+
 ## [1.0.1] - 2026-12-09
 
 ### Ajouté
