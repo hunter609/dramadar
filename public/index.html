@@ -107,6 +107,19 @@
 
     <section id="error" class="error" role="alert" hidden></section>
 
+    <section id="imageSearch" class="image-search" hidden aria-labelledby="imageSearchTitle">
+      <img id="imageSearchThumb" alt="" width="72" height="72">
+      <div class="image-search-body">
+        <h2 id="imageSearchTitle" data-i18n="imgSearchTitle">Pas de texte ? Cherche par l'image</h2>
+        <p data-i18n="imgSearchText">Google Lens reconnaît souvent un drama à partir d'une simple scène.</p>
+        <p class="image-search-mobile" data-i18n="imgSearchMobile">Sur téléphone : ouvre ta capture dans Google Photos ou l'appli Google, puis touche l'icône Lens.</p>
+        <div class="image-search-actions">
+          <button class="primary small" type="button" data-engine="lens">Google Lens ↗</button>
+          <button class="ghost small" type="button" data-engine="bing">Bing ↗</button>
+        </div>
+      </div>
+    </section>
+
     <section id="result" class="result" hidden>
       <article class="spotlight" id="spotlight">
         <div class="spotlight-bg" id="spotlightBg" aria-hidden="true"></div>
