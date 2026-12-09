@@ -4,6 +4,14 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 
 ## [Non publié]
 
+## [1.2.0] - 2026-12-09
+
+### Ajouté
+- Liens d'épisodes TikTok « Short Drama » (`tiktok.com/shortdrama/episode/…`) : reconnus immédiatement, avec un message clair qui demande une capture d'écran (TikTok ne publie pas le titre de ces épisodes).
+
+### Corrigé
+- Plus d'erreur CORS dans la console pour ces liens (l'appel oEmbed qui échouait n'est plus fait).
+
 ## [1.1.2] - 2026-12-09
 
 ### Corrigé
