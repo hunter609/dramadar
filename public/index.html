@@ -40,7 +40,13 @@
         <span class="sr-only" data-i18n="watchPref">Je préfère regarder en</span>
         <select id="watchLang"></select>
       </label>
-      <button class="ghost small" id="langToggle" type="button" aria-label="Change language">EN</button>
+      <div class="lang-menu" id="langMenu">
+        <button class="lang-btn" id="langToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList">
+          <span id="langCurrent"></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-list" id="langList" hidden></ul>
+      </div>
     </nav>
   </header>
 
