@@ -5,7 +5,7 @@ import { lookup } from 'node:dns/promises';
 import http from 'node:http';
 import https from 'node:https';
 import { isIP } from 'node:net';
-import { cleanPlatformTitle, detectPlatform, hasOembed, oembed, parseUserUrl, UserError } from '../../public/core/platform.mjs';
+import { cleanPlatformTitle, detectPlatform, hasOembed, isTikTokShortDrama, oembed, parseUserUrl, UserError } from '../../public/core/platform.mjs';
 
 export { detectPlatform, parseUserUrl, UserError };
 
@@ -150,6 +150,7 @@ export async function resolveUrl(input, { fetchImpl } = {}) {
   const url = parseUserUrl(input);
   let platform = detectPlatform(url.href);
   const out = { platform, url: url.href, title: '', description: '', author: '', image: '' };
+  if (isTikTokShortDrama(url.href)) return out; // title only rendered client-side
 
   if (hasOembed(platform)) {
     const o = await oembed(platform, url.href, { fetchImpl: fetchImpl ?? fetch }).catch(() => null);
