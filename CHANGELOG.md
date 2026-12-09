@@ -4,6 +4,12 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 
 ## [Non publié]
 
+## [1.1.1] - 2026-12-09
+
+### Corrigé
+- En-tête responsive : boutons de même hauteur et de même forme, drapeau aligné avec son code, affichage sur une ligne jusqu'à 320 px.
+- Avertissements de la console : `enctype` du partage (manifest) et permissions du lecteur vidéo.
+
 ## [1.1.0] - 2026-12-09
 
 ### Ajouté
