@@ -4,6 +4,11 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 
 ## [Non publié]
 
+## [1.1.2] - 2026-12-09
+
+### Corrigé
+- Sur téléphone, le bouton « Coller » ne déclenche plus de demande d'autorisation (bloquée par Android quand une bulle de discussion est ouverte) : il place le curseur dans le champ et explique comment coller.
+
 ## [1.1.1] - 2026-12-09
 
 ### Corrigé
