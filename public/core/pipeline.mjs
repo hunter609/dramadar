@@ -3,7 +3,7 @@
 // Our Netlify functions are only used for links browsers can't read (Facebook, Instagram…)
 // and as a fallback if direct calls fail.
 import { candidatesFromMeta, extractCandidates } from './extract.mjs';
-import { detectPlatform, findPromoLinks, hasOembed, oembed, parseUserUrl } from './platform.mjs';
+import { detectPlatform, findPromoLinks, hasOembed, isTikTokShortDrama, oembed, parseUserUrl } from './platform.mjs';
 import { findVideos, pickExactTitle } from './search.mjs';
 import { normalize } from './text.mjs';
 
@@ -93,6 +93,10 @@ export async function findFromUrl(input, { onStep } = {}) {
   const key = `u:${url}`;
   const cached = cacheGet(key);
   if (cached) return cached;
+
+  if (isTikTokShortDrama(url)) {
+    return { ok: true, meta: { platform: 'tiktok', url }, candidates: [], exactTitle: null, results: [], hint: 'tiktok_shortdrama' };
+  }
 
   onStep?.('stepRead');
   const platform = detectPlatform(url);

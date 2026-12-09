@@ -236,3 +236,16 @@ test('alternates: source-language guess for titles', async () => {
   assert.equal(guessTitleLang('La esposa secreta del CEO y su hija'), 'es');
   assert.equal(guessTitleLang('मेरी पत्नी'), 'hi');
 });
+
+test('TikTok Short Drama episodes skip lookups and ask for a screenshot', async () => {
+  const { isTikTokShortDrama } = await import('../public/core/platform.mjs');
+  assert.ok(isTikTokShortDrama('https://www.tiktok.com/shortdrama/episode/7710614257448162322/1'));
+  assert.ok(!isTikTokShortDrama('https://www.tiktok.com/@user/video/7710614257448162322'));
+  const { resolveUrl } = await import('../src/core/resolve.mjs');
+  const calls = [];
+  const meta = await resolveUrl('https://www.tiktok.com/shortdrama/episode/7710614257448162322/1?is_from_webapp=1', {
+    fetchImpl: async (u) => { calls.push(u); throw new Error('should not fetch'); },
+  });
+  assert.equal(meta.title, '');
+  assert.equal(calls.length, 0);
+});

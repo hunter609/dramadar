@@ -67,6 +67,13 @@ const OEMBED = {
 
 export const hasOembed = (platform) => platform in OEMBED;
 
+/**
+ * TikTok "Short Drama" episode pages (tiktok.com/shortdrama/episode/<id>/<n>) load the
+ * series name with JavaScript only, and oEmbed has no caption for them: no public way
+ * to read the title, so we skip the lookups and ask for a screenshot instead.
+ */
+export const isTikTokShortDrama = (url) => /^https:\/\/(www\.|m\.)?tiktok\.com\/shortdrama\//i.test(String(url));
+
 // Official short-drama apps whose promo links reveal the exact title (see src/core/official.mjs).
 const DRAMA_APPS = [
   ['FlickReels', /(^|\.)flickreels\.(net|com)$/],
