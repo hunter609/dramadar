@@ -100,6 +100,7 @@ async function run(task) {
   const id = ++runId;
   const isCurrent = () => id === runId;
   $('#error').hidden = true;
+  $('#imageSearch').hidden = true;
   $('#searchBtn').disabled = true;
   try {
     const data = await task(isCurrent);
@@ -110,7 +111,9 @@ async function run(task) {
   } catch (err) {
     if (isCurrent()) {
       hideStatus();
-      showError(err.code || err.message);
+      const code = err.code || err.message;
+      showError(code);
+      if (code === 'ocr_empty' && lastImage) showImageSearch();
     }
   } finally {
     if (isCurrent()) $('#searchBtn').disabled = false;
@@ -153,6 +156,7 @@ async function searchFile(file) {
   if (!isImage && !isVideo) return showError('unsupported_file');
   if (file.size > MAX_FILE) return showError('file_too_large');
 
+  lastImage = isImage ? file : null;
   return run(async (isCurrent) => {
     showSteps(isVideo ? ['stepFrames', 'stepOcr', 'stepIdentify', 'stepSearch'] : ['stepOcr', 'stepIdentify', 'stepSearch']);
     stepActive(isVideo ? 'stepFrames' : 'stepOcr');
@@ -178,6 +182,7 @@ async function searchFile(file) {
         if (out.preview && isCurrent()) {
           preview.src = out.preview;
           preview.hidden = false;
+          lastImage = await (await fetch(out.preview)).blob().catch(() => null);
         }
       }
     } catch (err) {
@@ -499,6 +504,10 @@ function wire() {
   $('#copyTitle').addEventListener('click', () => copy($('#exactTitle').value));
 
   $('#pasteBtn').addEventListener('click', pasteFromClipboard);
+  $('#imageSearch').addEventListener('click', (e) => {
+    const engine = e.target.closest('[data-engine]')?.dataset.engine;
+    if (engine) searchByImage(engine);
+  });
 
   const fileInput = $('#file');
   $('#drop').addEventListener('click', () => fileInput.click());
@@ -573,6 +582,50 @@ function wire() {
   });
 
   wireLangMenu();
+}
+
+/* ---------- image search (screenshots without text) ---------- */
+
+// A frame showing only the actors has nothing for OCR to read. Reverse image search
+// (Google Lens, Bing) often recognizes the drama from the scene itself. Browsers can't
+// upload a local image to another site for us, so we copy it and the user pastes it there.
+let lastImage = null;
+let lastPng = null; // prepared in advance: the click must open the tab quickly
+let thumbUrl = '';
+const IMAGE_ENGINES = {
+  lens: 'https://lens.google.com/',
+  bing: 'https://www.bing.com/visualsearch',
+};
+
+function showImageSearch() {
+  if (thumbUrl) URL.revokeObjectURL(thumbUrl);
+  thumbUrl = URL.createObjectURL(lastImage);
+  $('#imageSearchThumb').src = thumbUrl;
+  $('#imageSearch').hidden = false;
+  lastPng = toPng(lastImage).catch(() => null);
+}
+
+/** Clipboards only take PNG images: re-encode anything else through a canvas. */
+async function toPng(blob) {
+  if (blob.type === 'image/png') return blob;
+  const bitmap = await createImageBitmap(blob);
+  const canvas = document.createElement('canvas');
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  canvas.getContext('2d').drawImage(bitmap, 0, 0);
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('png'))), 'image/png'));
+}
+
+async function searchByImage(engine) {
+  let copied = false;
+  const png = await lastPng;
+  if (png && navigator.clipboard?.write && window.ClipboardItem) {
+    // Capped: past a few seconds the browser would block the new tab (user activation expires).
+    const write = navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]).then(() => true, () => false);
+    copied = await Promise.race([write, new Promise((r) => setTimeout(() => r(false), 1500))]);
+  }
+  window.open(IMAGE_ENGINES[engine], '_blank', 'noopener');
+  toast(t(copied ? 'imgCopied' : 'imgCopyFail'), 6000);
 }
 
 /* ---------- paste button ---------- */
