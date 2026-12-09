@@ -13,8 +13,10 @@ Toutes les évolutions notables de Dramadar. Format inspiré de [Keep a Changelo
 - Recherche des versions complètes sur Dailymotion, classées par correspondance, durée et langue.
 - Versions dans d'autres langues grâce à la traduction gratuite du titre, vérifiées par une durée identique.
 - PWA installable avec cible de partage Android, historique local et interface FR/EN.
+- Choix de la langue de visionnage préférée, indépendant de la langue de l'interface.
 - Architecture qui tient la charge : recherche côté navigateur, cache CDN durable, rate-limit à l'edge.
 - Intégration continue GitHub Actions, guide de contribution et templates d'issues et de PR.
+- `CODEOWNERS` : toute modification passe par la relecture du propriétaire.
 
 ### Sécurité
 - Résolveur protégé contre la SSRF, avec résolution DNS épinglée à la connexion (anti DNS rebinding).
