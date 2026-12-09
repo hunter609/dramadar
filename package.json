@@ -1,6 +1,6 @@
 {
   "name": "dramadar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dramadar – retrouve le drama complet à partir d'un extrait (lien, capture, vidéo).",
   "license": "MIT",
   "homepage": "https://dramadar.netlify.app/",
